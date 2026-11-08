@@ -35,7 +35,18 @@ npm start         # dev server at http://localhost:4200/
 
 The application reloads automatically when you change any of the source files.
 
-After cloning, run `git config core.hooksPath .githooks` once to enable the pre-commit secret scan (`gitleaks` on staged changes; a missing `gitleaks` only prints a warning).
+After cloning, run `git config core.hooksPath .githooks` once to enable the pre-push checks below.
+
+### Pre-push hook
+
+`.githooks/pre-push` runs on every push. There is no commit hook. It needs `npm ci` to have run once and a Chrome install for the Karma step. A missing `gitleaks` only prints a warning.
+
+1. `gitleaks` over every commit the push sends that no remote has yet.
+2. ESLint over the changed `.ts` and `.html` files (`ng lint` when the pushed range cannot be narrowed down).
+3. `ngc` type check of the app and spec projects, when `src/` or the Angular/TypeScript config changed.
+4. Headless Karma, without coverage, for the spec next to each changed file, or for the components that import a changed string file.
+
+No build and no full test suite here: CI runs them. The checks run side by side at the lowest CPU and I/O priority.
 
 ## Scripts
 
