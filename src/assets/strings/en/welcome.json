@@ -1,8 +1,7 @@
 {
-    "job": "Software developer",
+    "job": "Senior software developer",
     "hiMsg": "Hi, I'm Oualid",
+    "facts": "Java · Angular · AWS · AI — 8+ years experience",
     "contactCta": "Get in touch",
-    "copied": "Address copied",
-    "description": "I love building software. I focus on Java and Angular, and I care about shipping things that are stable, fast and easy to use. I do my best work in close collaboration with a team. I've shown that in several customer projects, and I'm looking forward to new challenges.",
-    "send": "Send"
+    "description": "Senior software developer with experience in the automotive and finance industries, open to new ones. On the backend I work with Java and Spring Boot, on the frontend with Angular, backed by a working knowledge of AWS. In my day-to-day development I also rely on AI agents such as Claude Code and GitHub Copilot."
 }

@@ -11,16 +11,18 @@
   --surface-container-low: #eceef5;
   --surface-container: #eceef5;
   --surface-container-high: #e2e5f0;
+  --card: #ececec;
+  --card-quiet: #e2e2e2;
   --surface-container-highest: #d5d9e8;
   --on-surface: #12141c;
   --on-surface-variant: #4d5568;
   --outline: #c7cddc;
   --outline-variant: #c7cddc;
-  --primary: #0891b2;
+  --primary: #0c6a85;
   --on-primary: #ffffff;
   --primary-container: #c2ebf2;
   --on-primary-container: #0b4a5a;
-  --primary-glow: rgba(8, 145, 178, 0.2);
+  --primary-glow: rgba(12, 106, 133, 0.2);
   --secondary: #4d5568;
   --tertiary: #5b45c9;
   --tertiary-container: #ddd6fb;
@@ -36,6 +38,8 @@
   --surface-container-low: #11151d;
   --surface-container: #161b26;
   --surface-container-high: #1c2230;
+  --card: #161b26;
+  --card-quiet: #0b0e14;
   --surface-container-highest: #232a3a;
   --on-surface: #e6e9f0;
   --on-surface-variant: #a4acc0;
@@ -68,6 +72,8 @@
   --color-surface-container-low: var(--surface-container-low);
   --color-surface-container: var(--surface-container);
   --color-surface-container-high: var(--surface-container-high);
+  --color-card: var(--card);
+  --color-card-quiet: var(--card-quiet);
   --color-surface-container-highest: var(--surface-container-highest);
   --color-on-surface: var(--on-surface);
   --color-on-surface-variant: var(--on-surface-variant);
@@ -89,7 +95,7 @@
 /* HTML */
 html {
   scroll-behavior: smooth;
-  font-family: Segoe UI, Tahoma, Geneva, Verdana, sans-serif;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
 /* Scale the whole rem-based UI up on very large / 4K viewports so content
@@ -113,7 +119,7 @@ body {
 }
 
 .font-cons {
-  font-family: Consolas, monaco, monospace;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
 }
 
 /* LINE BREAKS */
@@ -196,32 +202,20 @@ body {
 }
 
 .glow-hover:hover,
+.glow-hover:focus-visible,
 .glow-hover.active {
   box-shadow: 0 0 0 1px var(--primary-glow), 0 0 16px var(--primary-glow);
   border-color: var(--primary) !important;
   color: var(--primary) !important;
 }
 
-/* Clipboard toast: fade + slide up */
-.toast-in {
-  animation: 0.2s ease-out 0s 1 toastIn;
-}
-
-@keyframes toastIn {
-  0% {
-    transform: translate(-50%, 0.75rem);
-    opacity: 0;
-  }
-  100% {
-    transform: translate(-50%, 0);
-    opacity: 1;
-  }
+.glow-hover:focus-visible {
+  outline: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .welcome-animation,
-  .app-project-animation,
-  .toast-in {
+  .app-project-animation {
     animation: none !important;
   }
 }

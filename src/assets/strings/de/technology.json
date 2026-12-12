@@ -37,7 +37,7 @@
             "name": "Cloud",
             "tech": [
                 { "name": "AWS", "level": "3/5" },
-                { "name": "Google Cloud", "level": "1/5" }
+                { "name": "Google Cloud", "level": "2/5" }
             ]
         },
         {

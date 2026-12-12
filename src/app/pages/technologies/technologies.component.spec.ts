@@ -33,12 +33,19 @@ describe('TechnologiesComponent', () => {
     expect(component.categories()).toEqual(technologyEn.categories);
   });
 
-  it('highlights only the first entry of each category', () => {
+  it('renders every chip with the same styling and no hover effect', () => {
     store.setLanguage('EN');
     fixture.detectChanges();
-    const highlighted: HTMLElement[] = Array.from(fixture.nativeElement.querySelectorAll('.font-bold'));
-    expect(highlighted.map((el) => el.textContent?.trim()))
-      .toEqual(technologyEn.categories.map((category) => category.tech[0].name));
+    const chips: HTMLElement[] = Array.from(fixture.nativeElement.querySelectorAll('.rounded-md.border'));
+    const total = technologyEn.categories.reduce((sum, category) => sum + category.tech.length, 0);
+    expect(chips.length).toBe(total);
+    chips.forEach((chip) => {
+      expect(chip.classList).toContain('border-outline-variant');
+      expect(chip.classList).toContain('bg-surface-container-high');
+      expect(chip.classList).not.toContain('border-primary');
+      expect(chip.classList).not.toContain('glow-hover');
+    });
+    expect(fixture.nativeElement.querySelectorAll('.font-bold').length).toBe(0);
   });
 
   it('switches title and categories with the language', () => {

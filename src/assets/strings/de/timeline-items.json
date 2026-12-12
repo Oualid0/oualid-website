@@ -17,8 +17,8 @@
         "dateStart": "2021.09",
         "dateEnd": "2025.01",
         "ongoing": false,
-        "name": "Kundenprojekt: Automotive",
-        "description": "Ein großes Automotive-Projekt über mehr als drei Jahre, vor allem im Backend. Ich war dabei, als das System von On-Premise in die AWS-Cloud umgezogen ist, und habe es danach in der Cloud mit betrieben. Die Anwendung berechnet CO2- und Emissionswerte für Fahrzeuge und erstellt daraus normgerechte Dokumente.\n\n• Features im Java-Backend entwickelt\n• OpenAPI-Schnittstellen entworfen und angebunden\n• Daten in Oracle modelliert\n• Auch Aufgaben im Angular-Frontend übernommen\n• Die Migration nach AWS begleitet\n• Features in AWS ausgerollt und betrieben\n• Monitoring-Dashboards mit CloudWatch gebaut\n• Bugs gesucht und behoben",
+        "name": "Automotive-Plattform – Full Stack",
+        "description": "In einem großen Automotive-Projekt über mehr als drei Jahre habe ich vor allem am Java-Backend gearbeitet, das CO2- und Emissionswerte für Fahrzeuge berechnet und daraus normgerechte Dokumente erstellt. Beim Umzug von On-Premise in die AWS-Cloud habe ich mitgeholfen und das System danach dort betrieben, unter anderem mit OpenAPI-Schnittstellen, Daten in Oracle, CloudWatch-Monitoring und gelegentlich Aufgaben im Angular-Frontend.",
         "link": null,
         "linkName": null,
         "company": "Randstad Digital",
@@ -56,12 +56,25 @@
         "dateStart": "2025.06",
         "dateEnd": null,
         "ongoing": true,
-        "name": "Kundenprojekt: Finanzen",
-        "description": "Ein Full-Stack-Projekt im Finanzbereich. Wir führen bestehende Fachanwendungen zu einer gemeinsamen Webplattform zusammen.\n\n• Frontend mit Angular entwickeln\n• Backend mit Java und Spring entwickeln\n• Im Alltag viel Agentic Coding mit GitHub Copilot",
+        "name": "Finanzplattform – Full Stack",
+        "description": "Ein Full-Stack-Projekt im Finanzbereich.",
         "link": null,
         "linkName": null,
         "company": "Randstad Digital",
         "customer": null,
-        "tech": ["Angular", "Angular Material", "Spring", "Java", "MongoDB", "OpenAPI", "TypeScript", "Tailwind CSS", "GitHub", "GitHub Actions", "GitHub Copilot"]
+        "tech": []
+    },
+    {
+        "type": "SideProject",
+        "dateStart": "2026.10",
+        "dateEnd": null,
+        "ongoing": false,
+        "name": "Claude Mods",
+        "description": "Plugins für Claude Code, die mir die Arbeit mit KI-Agenten erleichtern: eine Leiste über dem Prompt mit Limits, Chat-Nutzung und Prompt-Cache, eine Zeile für die Subagents und ein animiertes Theme für die Desktop-App. Öffentlich auf GitHub, installierbar über den Plugin-Marketplace von Claude Code.",
+        "link": "https://github.com/Oualid0/claude-mods",
+        "linkName": "GitHub Repository",
+        "company": null,
+        "customer": null,
+        "tech": ["Claude Code", "TypeScript", "Shell", "GitHub"]
     }
 ]

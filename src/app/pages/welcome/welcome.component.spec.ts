@@ -1,4 +1,4 @@
-import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { WelcomeComponent } from './welcome.component';
 import { SettingsStore } from '../../service/settings.store';
@@ -35,47 +35,47 @@ describe('WelcomeComponent', () => {
     expect(fixture.nativeElement.textContent).toContain('Hi, ich bin Oualid');
   });
 
-  it('exposes a contact button opening Gmail compose to the address', () => {
-    const link: HTMLAnchorElement | null =
-      fixture.nativeElement.querySelector('a[href*="mail.google.com"]');
-    expect(link).toBeTruthy();
-    expect(link!.getAttribute('href')).toContain(`to=${component.email}`);
-    expect(link!.getAttribute('target')).toBe('_blank');
+  it('renders the facts line directly under the H1 in both languages', () => {
+    store.setLanguage('EN');
+    fixture.detectChanges();
+    let facts: HTMLElement | null = fixture.nativeElement.querySelector('h1 + p');
+    expect(facts?.textContent?.trim()).toBe('Java · Angular · AWS · AI — 8+ years experience');
+
+    store.setLanguage('DE');
+    fixture.detectChanges();
+    facts = fixture.nativeElement.querySelector('h1 + p');
+    expect(facts?.textContent?.trim()).toBe('Java · Angular · AWS · AI — 8+ Jahre Erfahrung');
   });
 
-  it('copies the email to the clipboard and shows a toast that auto-dismisses', fakeAsync(() => {
-    const writeText = spyOn(navigator.clipboard, 'writeText').and.resolveTo();
-    store.setLanguage('DE');
-
-    component.copyEmail();
-    expect(writeText).toHaveBeenCalledWith(component.email);
-
-    tick(); // resolve the clipboard promise
-    expect(component.copied()).toBeTrue();
+  it('hides the contact CTA', () => {
+    store.setLanguage('EN');
     fixture.detectChanges();
-    expect(fixture.nativeElement.textContent).toContain('Adresse kopiert');
+    expect(component.showContact).toBeFalse();
+    expect(fixture.nativeElement.querySelector('a[href^="mailto:"]')).toBeNull();
+    expect(fixture.nativeElement.textContent).not.toContain('Get in touch');
+  });
 
-    tick(2000); // toast timeout elapses
-    expect(component.copied()).toBeFalse();
-    fixture.detectChanges();
-    expect(fixture.nativeElement.textContent).not.toContain('Adresse kopiert');
-  }));
+  it('shows the LinkedIn and GitHub links with safe rel attributes', () => {
+    const linkedIn: HTMLAnchorElement | null =
+      fixture.nativeElement.querySelector('a[href*="linkedin.com"]');
+    expect(linkedIn).toBeTruthy();
+    expect(linkedIn!.getAttribute('rel')).toBe('noopener noreferrer');
+    expect(linkedIn!.getAttribute('aria-label')).toBe('LinkedIn');
 
-  it('copies first, then opens Gmail after a short delay', fakeAsync(() => {
-    const writeText = spyOn(navigator.clipboard, 'writeText').and.resolveTo();
-    const openSpy = spyOn(window, 'open').and.stub();
-    const event = new MouseEvent('click');
-    spyOn(event, 'preventDefault');
+    const github: HTMLAnchorElement | null =
+      fixture.nativeElement.querySelector('a[href*="github.com"]');
+    expect(github).toBeTruthy();
+    expect(github!.getAttribute('rel')).toBe('noopener noreferrer');
+  });
 
-    component.openContact(event);
+  it('renders the social icons as inline SVGs instead of Font Awesome', () => {
+    expect(fixture.nativeElement.querySelector('i')).toBeNull();
 
-    expect(event.preventDefault).toHaveBeenCalled();
-    expect(writeText).toHaveBeenCalledWith(component.email);
-    expect(openSpy).not.toHaveBeenCalled(); // not yet — waits ~1.2s
-
-    tick(1200);
-    expect(openSpy).toHaveBeenCalledWith(component.mailUrl, '_blank', 'noopener');
-
-    tick(2000); // let the toast timer finish so no timers leak
-  }));
+    const icons = fixture.nativeElement.querySelectorAll('a[href*="github.com"] svg, a[href*="linkedin.com"] svg');
+    expect(icons.length).toBe(2);
+    icons.forEach((icon: SVGElement) => {
+      expect(icon.getAttribute('fill')).toBe('currentColor');
+      expect(icon.getAttribute('aria-hidden')).toBe('true');
+    });
+  });
 });

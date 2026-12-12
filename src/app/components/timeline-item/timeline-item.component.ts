@@ -8,11 +8,17 @@ import { CommonModule } from '@angular/common';
 import { TimelineObject } from '../../models/object/timeline-object';
 
 const ONGOING_CARD_CLASSES =
-  "relative rounded-lg border border-primary/50 bg-surface-container p-4 shadow-[0_0_24px_var(--primary-glow)] " +
+  "relative rounded-lg border border-primary/50 bg-card p-4 shadow-[0_0_24px_var(--primary-glow)] " +
   "before:content-[''] before:absolute before:-top-px before:-left-px before:w-3 before:h-3 before:border-t-[1.5px] before:border-l-[1.5px] before:border-primary before:rounded-tl-lg " +
   "after:content-[''] after:absolute after:-bottom-px after:-right-px after:w-3 after:h-3 after:border-b-[1.5px] after:border-r-[1.5px] after:border-primary after:rounded-br-lg";
 
-const DEFAULT_CARD_CLASSES = "relative rounded-lg border border-outline-variant bg-surface-container p-4";
+const DEFAULT_CARD_CLASSES = "relative rounded-lg border border-outline-variant bg-card p-4 shadow-md dark:shadow-none";
+
+/** Types that use the quiet card: everything except customer projects. */
+const QUIET_TYPES = ['SideProject', 'Certificate', 'Apprenticeship'];
+
+/** Side projects, certificates and the apprenticeship: their own card color (a darker gray in light mode, the page background in dark mode), so customer projects stand out. */
+const QUIET_CARD_CLASSES = "relative rounded-lg border border-outline-variant bg-card-quiet p-4";
 
 /** Months between two "YYYY.MM" dates; `end` defaults to the current month. */
 function monthsBetween(start: string, end: string | null, today = new Date()): number {
@@ -32,11 +38,28 @@ export class TimelineItemComponent {
   @Input() data: TimelineObject | undefined;
   text = localizedText(this.settingsStore.language, textEn, textDe);
 
-  cardClasses = computed(() => (this.data?.ongoing ? ONGOING_CARD_CLASSES : DEFAULT_CARD_CLASSES));
+  isQuiet = computed(() => QUIET_TYPES.includes(String(this.data?.type)));
+
+  // Quiet types win over the ongoing highlight so an ongoing side project is not louder than a customer project.
+  cardClasses = computed(() => {
+    if (this.isQuiet()) {
+      return QUIET_CARD_CLASSES;
+    }
+    return this.data?.ongoing ? ONGOING_CARD_CLASSES : DEFAULT_CARD_CLASSES;
+  });
+
+  titleClasses = computed(() =>
+    this.isQuiet() ? 'text-lg font-semibold text-on-surface-variant' : 'text-lg font-semibold text-on-surface');
 
   isCustomerProject = computed(() => this.data?.type === 'CustomerProject');
 
-  /** Short duration after the date range: full years with "+" for extra months ("3J+"), else months ("4M"). */
+  /** "YYYY.MM" to "MM/YYYY", e.g. "2025.06" to "06/2025". */
+  formatDate(value: string): string {
+    const [year, month] = value.split('.');
+    return `${month.padStart(2, '0')}/${year}`;
+  }
+
+  /** Duration after the date range: whole years with "+" for extra months ("1 yr+", "3 yrs+"), else months ("5 mos"). */
   duration = computed(() => {
     if (!this.data || (!this.data.dateEnd && !this.data.ongoing)) {
       return '';
@@ -45,10 +68,14 @@ export class TimelineItemComponent {
     if (months <= 0) {
       return '';
     }
+    const text = this.text();
     const years = Math.floor(months / 12);
-    return years > 0
-      ? `${years}${this.text()['yearShort']}${months % 12 > 0 ? '+' : ''}`
-      : `${months}${this.text()['monthShort']}`;
+    if (years > 0) {
+      const unit = years === 1 ? text['yearSingular'] : text['yearPlural'];
+      return `${years} ${unit}${months % 12 > 0 ? '+' : ''}`;
+    }
+    const unit = months === 1 ? text['monthSingular'] : text['monthPlural'];
+    return `${months} ${unit}`;
   });
 
   tagLabel = computed(() => {

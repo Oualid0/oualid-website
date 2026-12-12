@@ -1,10 +1,16 @@
 <div class="page-backdrop bg-background min-h-screen flex flex-col">
-  <div class="w-[clamp(20rem,84vw,70rem)] mx-auto flex flex-col gap-12 pb-12 flex-1">
+  <header>
     <app-toolbar></app-toolbar>
-    <div></div>
-    <app-welcome></app-welcome>
-    <app-timeline></app-timeline>
-    <app-technologies></app-technologies>
+  </header>
+  <!-- pt-24 keeps the content clear of the fixed toolbar. -->
+  <div class="w-[clamp(20rem,84vw,70rem)] mx-auto pt-24 pb-12 flex-1">
+    <main class="flex flex-col gap-12">
+      <app-welcome></app-welcome>
+      <app-timeline></app-timeline>
+      <app-technologies></app-technologies>
+    </main>
   </div>
-  <app-bottom></app-bottom>
+  <footer>
+    <app-bottom></app-bottom>
+  </footer>
 </div>

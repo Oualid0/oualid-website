@@ -67,8 +67,8 @@ There is no end-to-end test setup.
 ```
 src/app/
   components/   reusable UI (toolbar, bottom/footer, timeline-item, section-title, imprint)
-  pages/        page-level views (welcome, timeline, technologies, contact)
-  service/      SettingsStore (dark mode + language), localizedText() helper, EmailService (stub)
+  pages/        page-level views (welcome, timeline, technologies)
+  service/      SettingsStore (dark mode + language), localizedText() helper
   models/       typed data: enum/, interface/, object/
 src/assets/
   strings/{en,de}/   per-language text JSON, mirrored filename per language

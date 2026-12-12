@@ -1,10 +1,10 @@
 <div class="fixed top-0 left-0 w-full z-50 flex justify-center px-4 pt-4">
     <div
-        class="w-[clamp(21rem,88vw,75rem)] flex justify-between items-center pl-5 pr-2 py-2 rounded-full bg-surface-container/40 backdrop-blur-md border border-outline-variant text-on-surface font-medium">
-        <h1 class="text-base font-semibold">Oualid O.</h1>
+        class="w-[clamp(20rem,84vw,70rem)] flex justify-between items-center pl-5 pr-2 py-2 rounded-full bg-surface-container/40 backdrop-blur-md border border-outline-variant text-on-surface font-medium">
+        <p class="text-base font-semibold">Oualid O.</p>
         <div class="flex items-center gap-2">
-            <button (click)="toggleLanguage()" [attr.aria-label]="'Sprache wechseln, aktuell ' + language()"
-                class="glow-hover flex items-center gap-1.5 h-9 px-3 rounded-full bg-surface-container-high border border-outline-variant text-on-surface-variant font-cons text-xs tracking-wide active:scale-95">
+            <button type="button" (click)="toggleLanguage()" [attr.aria-label]="text()['languageLabel'] + language()"
+                class="glow-hover flex items-center gap-1.5 h-10 px-3 rounded-full bg-surface-container-high border border-outline-variant text-on-surface-variant font-cons text-xs tracking-wide active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.7"
                     stroke="currentColor" class="w-4 h-4 text-primary">
                     <circle cx="12" cy="12" r="9" />
@@ -13,9 +13,9 @@
                 </svg>
                 {{language()}}
             </button>
-            <button (click)="toggleDarkMode()"
-                [attr.aria-label]="darkMode() ? 'Zu hellem Modus wechseln' : 'Zu dunklem Modus wechseln'"
-                class="glow-hover flex items-center justify-center h-9 w-9 rounded-full bg-surface-container-high border border-outline-variant text-on-surface-variant active:scale-95">
+            <button type="button" (click)="toggleDarkMode()"
+                [attr.aria-label]="darkMode() ? text()['lightModeLabel'] : text()['darkModeLabel']"
+                class="glow-hover flex items-center justify-center h-10 w-10 rounded-full bg-surface-container-high border border-outline-variant text-on-surface-variant active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
                 <svg *ngIf="darkMode()" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                     stroke-width="1.7" stroke="currentColor" class="w-4 h-4">
                     <path stroke-linecap="round" stroke-linejoin="round"

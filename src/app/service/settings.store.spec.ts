@@ -46,4 +46,23 @@ describe('SettingsStore', () => {
     TestBed.tick();
     expect(localStorage.getItem('language')).toBe('EN');
   });
+
+  it('sets the html lang attribute to the initial language', () => {
+    TestBed.tick();
+    expect(document.documentElement.lang).toBe(store.language().toLowerCase());
+  });
+
+  it('updates the html lang attribute when the language is toggled', () => {
+    store.setLanguage('EN');
+    TestBed.tick();
+    expect(document.documentElement.lang).toBe('en');
+
+    store.toggleLanguage();
+    TestBed.tick();
+    expect(document.documentElement.lang).toBe('de');
+
+    store.toggleLanguage();
+    TestBed.tick();
+    expect(document.documentElement.lang).toBe('en');
+  });
 });

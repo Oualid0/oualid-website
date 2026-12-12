@@ -19,10 +19,28 @@ describe('AppComponent', () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
     const el: HTMLElement = fixture.nativeElement;
-    expect(el.querySelector('app-toolbar')).toBeTruthy();
-    expect(el.querySelector('app-welcome')).toBeTruthy();
-    expect(el.querySelector('app-timeline')).toBeTruthy();
-    expect(el.querySelector('app-technologies')).toBeTruthy();
-    expect(el.querySelector('app-bottom')).toBeTruthy();
+    expect(el.querySelector('header app-toolbar')).toBeTruthy();
+    expect(el.querySelector('main app-welcome')).toBeTruthy();
+    expect(el.querySelector('main app-timeline')).toBeTruthy();
+    expect(el.querySelector('main app-technologies')).toBeTruthy();
+    expect(el.querySelector('footer app-bottom')).toBeTruthy();
+  });
+
+  it('renders exactly one header, main and footer landmark', () => {
+    const fixture = TestBed.createComponent(AppComponent);
+    fixture.detectChanges();
+    const el: HTMLElement = fixture.nativeElement;
+    expect(el.querySelectorAll('header').length).toBe(1);
+    expect(el.querySelectorAll('main').length).toBe(1);
+    expect(el.querySelectorAll('footer').length).toBe(1);
+  });
+
+  it('orders the sections welcome, timeline, technologies', () => {
+    const fixture = TestBed.createComponent(AppComponent);
+    fixture.detectChanges();
+    const el: HTMLElement = fixture.nativeElement;
+    const main = el.querySelector('main') as HTMLElement;
+    const order = Array.from(main.children).map((child) => child.tagName.toLowerCase());
+    expect(order).toEqual(['app-welcome', 'app-timeline', 'app-technologies']);
   });
 });

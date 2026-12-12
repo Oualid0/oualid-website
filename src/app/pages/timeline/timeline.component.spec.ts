@@ -32,11 +32,13 @@ describe('TimelineComponent', () => {
     expect(component.title()).toBe('Timeline');
   });
 
-  it('returns the EN items in reverse source order', () => {
+  it('returns the EN items newest first with ongoing entries on top', () => {
     store.setLanguage('EN');
     const items = component.timelineItems();
-    expect(items.length).toBe(timelineItemsEn.length);
-    expect(items[0]).toEqual(timelineItemsEn[timelineItemsEn.length - 1]);
+    const ongoing = timelineItemsEn.filter(i => i.ongoing);
+    const rest = timelineItemsEn.filter(i => !i.ongoing).reverse();
+    expect(items).toEqual([...ongoing.reverse(), ...rest]);
+    expect(items[0].ongoing).toBeTrue();
     expect(items[items.length - 1]).toEqual(timelineItemsEn[0]);
   });
 
@@ -44,7 +46,7 @@ describe('TimelineComponent', () => {
     store.setLanguage('DE');
     const items = component.timelineItems();
     expect(items.length).toBe(timelineItemsDe.length);
-    expect(items[0]).toEqual(timelineItemsDe[timelineItemsDe.length - 1]);
+    expect(items[0]).toEqual(timelineItemsDe.find(i => i.ongoing)!);
   });
 
   it('does not mutate the source array when reversing', () => {

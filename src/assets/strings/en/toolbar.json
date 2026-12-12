@@ -1,5 +1,8 @@
 {
     "wButton": "Welcome",
     "pButton": "Projects",
-    "cButton": "Contact"
+    "cButton": "Contact",
+    "languageLabel": "Switch language, current: ",
+    "lightModeLabel": "Switch to light mode",
+    "darkModeLabel": "Switch to dark mode"
 }

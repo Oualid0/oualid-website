@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { SettingsStore } from '../../service/settings.store';
 import { localizedText } from '../../service/localized-text';
 
@@ -16,25 +16,7 @@ export class WelcomeComponent {
   text = localizedText(this.settingsStore.language, textEn, textDe);
 
   readonly email = 'laboumyt@gmail.com';
-  readonly mailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${this.email}`;
-  readonly copied = signal(false);
-  /** LinkedIn is hidden for now; set to true to show the link again. */
-  readonly showLinkedIn = false;
-
-  /** Copy the address + show the toast first, then open Gmail after a short beat
-   *  so the user actually notices it landed in the clipboard. */
-  openContact(event: MouseEvent): void {
-    event.preventDefault();
-    this.copyEmail();
-    setTimeout(() => window.open(this.mailUrl, '_blank', 'noopener'), 1200);
-  }
-
-  copyEmail(): void {
-    navigator.clipboard?.writeText(this.email)
-      .then(() => {
-        this.copied.set(true);
-        setTimeout(() => this.copied.set(false), 2000);
-      })
-      .catch(() => { /* clipboard unavailable — the Gmail tab still opens */ });
-  }
+  readonly mailto = `mailto:${this.email}`;
+  /** The contact CTA is hidden for now; set to true to show it again. */
+  readonly showContact = false;
 }

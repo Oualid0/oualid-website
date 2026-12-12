@@ -23,6 +23,7 @@ export class TimelineComponent {
   title = computed(() => this.text()['title'] as string);
   timelineItems = computed(() => {
     const items = this.settingsStore.language() === 'EN' ? [...timelineItemsEn] : [...timelineItemsDe];
-    return items.reverse();
+    // Newest first; ongoing entries (the current project) always lead.
+    return items.reverse().sort((a, b) => Number(b.ongoing) - Number(a.ongoing));
   });
 }

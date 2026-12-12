@@ -47,6 +47,9 @@ export const SettingsStore = signalStore(
       effect(() => {
         localStorage.setItem('language', store.language());
       });
+      effect(() => {
+        document.documentElement.lang = store.language().toLowerCase();
+      });
     },
   })
 );
