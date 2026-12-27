@@ -106,7 +106,7 @@ The script builds here, because the server is too small for that, copies the fin
 
 There is no container for this site. The Caddy that holds the certificates of all addresses on the server serves the folder directly and sends `www.oualid.dev` to `oualid.dev`. The build does not inline critical CSS (`inlineCritical` in `angular.json`), because that needs an inline script, which the server's Content-Security-Policy forbids. The Caddy settings (address, headers, caching) are in the repo `my-obs`, folder `Darko Website/hosting/edge`.
 
-GitHub Actions (`.github/workflows/ci.yml`) runs lint, headless unit tests (`--browsers=ChromeHeadlessNoSandbox`) and a production build on pull requests and `main`. It does not deploy to the server and has no access to it. For now it still publishes `main` to GitHub Pages under the old address, with `--base-href /oualid-website/`.
+GitHub Actions (`.github/workflows/ci.yml`) runs lint, headless unit tests (`--browsers=ChromeHeadlessNoSandbox`) and a production build on pull requests and `main`. It does not deploy to the server and has no access to it.
 
 ## Further help
 

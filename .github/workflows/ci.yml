@@ -1,14 +1,17 @@
 name: CI
 
+# Only checks. The site is deployed with hosting/deploy.sh.
 on:
   pull_request:
   push:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  # Never cancel a running Pages deploy on main.
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
@@ -44,22 +47,4 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      # Served from https://<user>.github.io/<repo>/, so the base href must match the repo name.
-      - run: npm run build -- --configuration production --base-href /${{ github.event.repository.name }}/
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist/oualid-o-website/browser
-
-  deploy:
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    needs: [lint, test, build]
-    runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+      - run: npm run build -- --configuration production
