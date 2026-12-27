@@ -2,7 +2,7 @@
 
 Personal portfolio website that showcases my projects, career timeline and background as a single-page Angular app.
 
-- **Live page:** https://oualid0.github.io/oualid-website/
+- **Live page:** https://oualid.dev
 
 ## Features
 
@@ -22,7 +22,8 @@ Personal portfolio website that showcases my projects, career timeline and backg
 | Language   | TypeScript                                                   |
 | Tests      | Karma + Jasmine (unit)                                       |
 | Lint       | ESLint (angular-eslint)                                      |
-| CI/Deploy  | GitHub Actions, GitHub Pages                                 |
+| CI         | GitHub Actions                                               |
+| Hosting    | Own server with Caddy, `hosting/deploy.sh`                   |
 
 ## Getting started
 
@@ -75,6 +76,7 @@ src/assets/
   strings/config/    app metadata (name, version, author, year)
   pics/              images
 src/styles.css   Tailwind v4 entry + design tokens
+hosting/deploy.sh  builds the site and puts it on the server
 ```
 
 Tailwind v4 uses the CSS-first config in `src/styles.css` (no `tailwind.config.js`). `dark:` is bound to the `dark` class on `<body>` via `@custom-variant dark`, not to `prefers-color-scheme`. Colors are CSS custom properties (light in `:root`, dark in `.dark`).
@@ -93,7 +95,18 @@ To add/change copy, edit **both** the `en` and `de` JSON files with matching key
 
 ## Deployment
 
-GitHub Actions (`.github/workflows/ci.yml`) runs lint, headless unit tests (`--browsers=ChromeHeadlessNoSandbox`) and a production build on pull requests and `main`. On `main`, the build is deployed to GitHub Pages. The build uses `--base-href /oualid-website/` because Pages serves the site under the repo name.
+The site runs on a rented server (Hetzner) under https://oualid.dev. Deploy from the PC or the laptop:
+
+```bash
+git pull
+hosting/deploy.sh
+```
+
+The script builds here, because the server is too small for that, copies the finished files to `oualid-website/site` in the home folder of the user `web`, and checks that https://oualid.dev shows the new version. It refuses to run unless the checkout is clean and equal to `main` on GitHub, so neither machine can put an older version online. It needs an SSH key that the user `web` accepts.
+
+There is no container for this site. The Caddy that holds the certificates of all addresses on the server serves the folder directly and sends `www.oualid.dev` to `oualid.dev`. The build does not inline critical CSS (`inlineCritical` in `angular.json`), because that needs an inline script, which the server's Content-Security-Policy forbids. The Caddy settings (address, headers, caching) are in the repo `my-obs`, folder `Darko Website/hosting/edge`.
+
+GitHub Actions (`.github/workflows/ci.yml`) runs lint, headless unit tests (`--browsers=ChromeHeadlessNoSandbox`) and a production build on pull requests and `main`. It does not deploy to the server and has no access to it. For now it still publishes `main` to GitHub Pages under the old address, with `--base-href /oualid-website/`.
 
 ## Further help
 

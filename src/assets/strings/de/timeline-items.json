@@ -44,12 +44,12 @@
         "dateEnd": null,
         "ongoing": false,
         "name": "Persönliche Webseite",
-        "description": "Mein Portfolio, gebaut mit Angular und Tailwind CSS. GitHub Actions veröffentlicht es automatisch auf GitHub Pages. Hier zeige ich meine Projekte und probiere neue Frontend-Themen aus.",
+        "description": "Mein Portfolio, gebaut mit Angular und Tailwind CSS. GitHub Actions prüft jede Änderung, die Seite läuft auf meinem eigenen Server. Hier zeige ich meine Projekte und probiere neue Frontend-Themen aus.",
         "link": "https://github.com/Oualid0/oualid-website",
         "linkName": "GitHub Repository",
         "company": null,
         "customer": null,
-        "tech": ["Angular", "Tailwind CSS", "TypeScript", "GitHub Actions", "GitHub Pages"]
+        "tech": ["Angular", "Tailwind CSS", "TypeScript", "GitHub Actions", "Linux", "Caddy"]
     },
     {
         "type": "CustomerProject",
