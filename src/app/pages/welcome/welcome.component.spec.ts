@@ -65,10 +65,10 @@ describe('WelcomeComponent', () => {
   it('shows the description in the current language', () => {
     store.setLanguage('DE');
     fixture.detectChanges();
-    expect(text()).toContain('Full Stack mit Java, Spring Boot und Angular.');
+    expect(text()).toContain('Full Stack mit Java-Backend, Angular und AWS.');
     store.setLanguage('EN');
     fixture.detectChanges();
-    expect(text()).toContain('Full stack with Java, Spring Boot and Angular.');
+    expect(text()).toContain('Full stack with Java backend, Angular and AWS.');
   });
 
   it('has no mailto link: the email stays in the imprint', () => {

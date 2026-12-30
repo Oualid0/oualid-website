@@ -137,13 +137,20 @@ describe('TimelineItemComponent', () => {
     expect(tags[1].textContent!.trim()).toBe('Angular');
   });
 
-  it('shows the confidential note instead of the tags', () => {
+  it('shows the confidential note below the tags', () => {
     store.setLanguage('EN');
     const fixture = create(makeItem({ tech: ['Java'], confidential: true }));
     const host = fixture.nativeElement as HTMLElement;
-    expect(host.querySelector('ul')).toBeNull();
     expect(host.querySelector('svg')).not.toBeNull();
-    expect(cells(fixture)[2].textContent).toContain('Client and details confidential');
+    const [tags, note] = Array.from(cells(fixture)[2].children);
+    expect(tags.textContent).toContain('Java');
+    expect(note.textContent).toContain('Client and details confidential');
+  });
+
+  it('shows only the confidential note without tech', () => {
+    const fixture = create(makeItem({ tech: [], confidential: true }));
+    expect((fixture.nativeElement as HTMLElement).querySelector('ul')).toBeNull();
+    expect(cells(fixture)[2].children.length).toBe(1);
   });
 
   it('renders no tag column without tech and without confidential note', () => {

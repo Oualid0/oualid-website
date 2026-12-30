@@ -14,7 +14,7 @@ function monthsBetween(start: string, end: string | null, today = new Date()): n
   return (endYear - startYear) * 12 + (endMonth - startMonth);
 }
 
-/** One row of the timeline: date, text, and the tech tags or the confidential note. */
+/** One row of the timeline: date, text, the tech tags and the confidential note. */
 @Component({
     selector: 'app-timeline-item',
     imports: [RichTextComponent],

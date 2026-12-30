@@ -92,7 +92,7 @@ Tailwind v4 uses the CSS-first config in `src/styles.css` (no `tailwind.config.j
 
 - `technology.json`: ratings such as `4/5` are not shown. Entries at `4/5` and higher are highlighted.
 - Descriptions: `**words**` are shown bold, through `app-rich-text`. Keep it to the few words that matter.
-- `timeline-items.json`: `confidential: true` shows a note instead of the technologies of that entry.
+- `timeline-items.json`: `confidential: true` shows a note below the technologies of that entry (or alone, if there are none).
 
 ## Adding or editing text (i18n)
 

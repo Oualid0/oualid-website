@@ -12,6 +12,6 @@ export interface TimelineObject {
     company: string | null;
     customer: string | null;
     tech: string[] | null;
-    /** Client and details may not be named; shown instead of the technologies. */
+    /** Client and details may not be named; shows a note below the technologies. */
     confidential?: boolean;
 }

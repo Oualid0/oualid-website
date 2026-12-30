@@ -26,17 +26,22 @@
         }
     </div>
 
-    <!-- TAGS OR CONFIDENTIAL NOTE -->
-    @if (item.confidential) {
-        <p class="flex items-center gap-[9px] self-start text-[0.9375rem] leading-7 text-on-surface sm:col-start-2 lg:col-start-3">
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" class="size-[0.9375rem] shrink-0 text-primary" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="2"/><path d="M5.2 7V5a2.8 2.8 0 0 1 5.6 0v2"/></svg>
-            {{text()['confidential']}}
-        </p>
-    } @else if (item.tech?.length) {
-        <ul class="flex flex-wrap content-start gap-[7px] sm:col-start-2 lg:col-start-3">
-            @for (tech of item.tech; track $index) {
-                <li class="tag">{{tech}}</li>
+    <!-- TAGS AND CONFIDENTIAL NOTE -->
+    @if (item.tech?.length || item.confidential) {
+        <div class="flex flex-col gap-y-3 sm:col-start-2 lg:col-start-3">
+            @if (item.tech?.length) {
+                <ul class="flex flex-wrap content-start gap-[7px]">
+                    @for (tech of item.tech; track $index) {
+                        <li class="tag">{{tech}}</li>
+                    }
+                </ul>
             }
-        </ul>
+            @if (item.confidential) {
+                <p class="flex items-center gap-[9px] text-[0.9375rem] leading-7 text-on-surface">
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" class="size-[0.9375rem] shrink-0 text-primary" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="2"/><path d="M5.2 7V5a2.8 2.8 0 0 1 5.6 0v2"/></svg>
+                    {{text()['confidential']}}
+                </p>
+            }
+        </div>
     }
 </div>
