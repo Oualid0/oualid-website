@@ -1,0 +1,18 @@
+[
+    {
+        "label": "Backend",
+        "value": "Java, Spring Boot"
+    },
+    {
+        "label": "Frontend",
+        "value": "Angular, TypeScript"
+    },
+    {
+        "label": "Cloud and operations",
+        "value": "AWS, Docker"
+    },
+    {
+        "label": "AI agents",
+        "value": "Claude Code, Copilot"
+    }
+]

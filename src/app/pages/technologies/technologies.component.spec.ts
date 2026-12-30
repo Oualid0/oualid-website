@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { TechnologiesComponent } from './technologies.component';
+import { TechnologiesComponent, isHighlighted } from './technologies.component';
 import { SettingsStore } from '../../service/settings.store';
 import technologyEn from '../../../assets/strings/en/technology.json';
 import technologyDe from '../../../assets/strings/de/technology.json';
@@ -20,6 +20,7 @@ describe('TechnologiesComponent', () => {
     fixture = TestBed.createComponent(TechnologiesComponent);
     component = fixture.componentInstance;
     store = TestBed.inject(SettingsStore);
+    store.setLanguage('EN');
     fixture.detectChanges();
   });
 
@@ -27,32 +28,46 @@ describe('TechnologiesComponent', () => {
     expect(component).toBeTruthy();
   });
 
-  it('exposes the EN title and categories', () => {
-    store.setLanguage('EN');
+  it('highlights levels 4/5 and 5/5 only', () => {
+    expect(isHighlighted('5/5')).toBeTrue();
+    expect(isHighlighted('4/5')).toBeTrue();
+    expect(isHighlighted('3/5')).toBeFalse();
+    expect(isHighlighted('2/5')).toBeFalse();
+  });
+
+  it('exposes the EN title and categories with the highlight flag', () => {
     expect(component.title()).toBe(technologyEn.title);
-    expect(component.categories()).toEqual(technologyEn.categories);
+    expect(component.categories().map((category) => category.name))
+      .toEqual(technologyEn.categories.map((category) => category.name));
+    const claude = component.categories()[3].tech[0];
+    expect(claude).toEqual({ name: 'Claude Code', highlighted: true });
+    const mongo = component.categories()[2].tech[1];
+    expect(mongo).toEqual({ name: 'NoSQL (MongoDB)', highlighted: false });
   });
 
-  it('renders every chip with the same styling and no hover effect', () => {
-    store.setLanguage('EN');
-    fixture.detectChanges();
-    const chips: HTMLElement[] = Array.from(fixture.nativeElement.querySelectorAll('.rounded-md.border'));
+  it('renders every technology as a list item, the highlighted ones bold', () => {
+    const items: HTMLElement[] = Array.from(fixture.nativeElement.querySelectorAll('li'));
     const total = technologyEn.categories.reduce((sum, category) => sum + category.tech.length, 0);
-    expect(chips.length).toBe(total);
-    chips.forEach((chip) => {
-      expect(chip.classList).toContain('border-outline-variant');
-      expect(chip.classList).toContain('bg-surface-container-high');
-      expect(chip.classList).not.toContain('border-primary');
-      expect(chip.classList).not.toContain('glow-hover');
-    });
-    expect(fixture.nativeElement.querySelectorAll('.font-bold').length).toBe(0);
+    const highlighted = technologyEn.categories
+      .reduce((sum, category) => sum + category.tech.filter((item) => isHighlighted(item.level)).length, 0);
+    expect(items.length).toBe(total);
+    expect(fixture.nativeElement.querySelectorAll('li.font-semibold').length).toBe(highlighted);
+    const quiet = items.filter((item) => !item.classList.contains('font-semibold'));
+    expect(quiet.length).toBe(total - highlighted);
+    quiet.forEach((item) => expect(item.classList).toContain('text-on-surface-variant'));
   });
 
-  it('switches title and categories with the language', () => {
-    store.setLanguage('EN');
-    expect(component.title()).toBe('Tech stack');
+  it('does not render the rating as text', () => {
+    expect(fixture.nativeElement.textContent).not.toContain('/5');
+  });
+
+  it('switches title and category names with the language', () => {
     store.setLanguage('DE');
-    expect(component.title()).toBe('Tech-Stack');
-    expect(component.categories()).toEqual(technologyDe.categories);
+    fixture.detectChanges();
+    expect(component.title()).toBe(technologyDe.title);
+    const headings: string[] = Array.from(fixture.nativeElement.querySelectorAll('h3'))
+      .map((heading) => (heading as HTMLElement).textContent?.trim() ?? '');
+    expect(headings).toEqual(technologyDe.categories.map((category) => category.name));
+    expect(headings).toContain('Datenbanken');
   });
 });

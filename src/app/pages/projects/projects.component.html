@@ -1,0 +1,29 @@
+<!-- The stage sits directly in the section: it refracts the light at the glass cards below. -->
+<app-light-stage variant="projects" class="top-0 h-[calc(100%+7.5rem)]"></app-light-stage>
+
+<div class="page-column">
+    <app-section-title [label]="title()"></app-section-title>
+
+    <div class="mt-7 grid grid-cols-1 gap-6 md:mt-10 sm:grid-cols-2">
+        @for (item of items(); track $index) {
+            <article class="glass flex flex-col rounded-[2.125rem] p-[1.625rem] sm:p-[2.125rem]" data-glass>
+                <h3 class="text-[1.625rem] font-semibold leading-[1.25] tracking-[-0.012em] font-stretch-[108%]">{{item.name}}</h3>
+                @if (item.description) {
+                    <p class="mt-2.5 max-w-[62ch] text-on-surface-variant"><app-rich-text [text]="item.description"></app-rich-text></p>
+                }
+                @if (item.tech?.length) {
+                    <ul class="mt-5.5 flex flex-wrap content-start gap-[7px]">
+                        @for (tech of item.tech; track $index) {
+                            <li class="tag">{{tech}}</li>
+                        }
+                    </ul>
+                }
+                @if (item.link) {
+                    <div class="mt-auto pt-3.5">
+                        <a class="text-link" target="_blank" rel="noopener noreferrer" [href]="item.link">{{item.linkName}}<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a>
+                    </div>
+                }
+            </article>
+        }
+    </div>
+</div>

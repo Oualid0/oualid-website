@@ -1,19 +1,11 @@
 {
-    "title": "Timeline",
-    "company": "Company:",
-    "customer": "Customer:",
-    "link": "Link",
-    "tech": "Technologies:",
-    "description": "Description:",
+    "experienceTitle": "Experience",
+    "educationTitle": "Apprenticeship and certificate",
+    "projectsTitle": "Side projects",
+    "confidential": "Client and details confidential",
     "ongoingLabel": "ongoing",
     "yearSingular": "yr",
     "yearPlural": "yrs",
     "monthSingular": "mo",
-    "monthPlural": "mos",
-    "sideProject": "Side project",
-    "customerProject": "Customer project",
-    "certificate": "Certificate",
-    "apprenticeship": "Apprenticeship",
-    "confirmation": "Confirmation",
-    "confirmationLink": "Confirmation link"
+    "monthPlural": "mos"
 }

@@ -1,101 +1,45 @@
 @import "tailwindcss";
+@import "@fontsource-variable/mona-sans/wdth.css";
+@import "@fontsource-variable/mona-sans/wdth-italic.css";
 
-/* Preserve the v3 class-based dark mode used by SettingsStore, which toggles
-   the `dark` class on <body>. Without this, v4 defaults dark: to prefers-color-scheme. */
-@custom-variant dark (&:where(.dark, .dark *));
-
-/* DESIGN TOKENS — "Quiet Terminal" (see _bmad-output/.../DESIGN.md) */
+/* DESIGN TOKENS: black page, neutral glass, white text. Turquoise marks what
+   can be clicked, tags and the current project. There is no light mode. */
 :root {
-  --background: #f7f7fb;
-  --surface-container-lowest: #eceef5;
-  --surface-container-low: #eceef5;
-  --surface-container: #eceef5;
-  --surface-container-high: #e2e5f0;
-  --card: #ececec;
-  --card-quiet: #e2e2e2;
-  --surface-container-highest: #d5d9e8;
-  --on-surface: #12141c;
-  --on-surface-variant: #4d5568;
-  --outline: #c7cddc;
-  --outline-variant: #c7cddc;
-  --primary: #0c6a85;
-  --on-primary: #ffffff;
-  --primary-container: #c2ebf2;
-  --on-primary-container: #0b4a5a;
-  --primary-glow: rgba(12, 106, 133, 0.2);
-  --secondary: #4d5568;
-  --tertiary: #5b45c9;
-  --tertiary-container: #ddd6fb;
-  --on-tertiary-container: #3d2a8e;
-  --error: #c94f5b;
-  --on-error-container: #7a2029;
-  --error-container: #f7dde0;
-}
-
-.dark {
-  --background: #0b0e14;
-  --surface-container-lowest: #05060a;
-  --surface-container-low: #11151d;
-  --surface-container: #161b26;
-  --surface-container-high: #1c2230;
-  --card: #161b26;
-  --card-quiet: #0b0e14;
-  --surface-container-highest: #232a3a;
-  --on-surface: #e6e9f0;
-  --on-surface-variant: #a4acc0;
-  --outline: #3a4256;
-  --outline-variant: #242b3a;
-  --primary: #22d3ee;
-  --on-primary: #042028;
-  --primary-container: #0e4657;
-  --on-primary-container: #a5ecf7;
-  --primary-glow: rgba(34, 211, 238, 0.35);
-  --secondary: #6d7690;
-  --tertiary: #8b7bf0;
-  --tertiary-container: #332a5e;
-  --on-tertiary-container: #d9d2fb;
-  --error: #e5707a;
-  --on-error-container: #ffd9dc;
-  --error-container: #3d1319;
-}
-
-@theme {
-  --radius-sm: 0.3rem;
-  --radius-md: 0.625rem;
-  --radius-lg: 0.875rem;
-  --radius-xl: 1.25rem;
+  color-scheme: dark;
+  --background: #050507;
+  --on-surface: #f3f4f6;
+  --on-surface-soft: #f3f4f6;
+  --on-surface-variant: #eceef2;
+  --on-surface-quiet: #dfe2e8;
+  --outline-variant: rgb(255 255 255 / 0.09);
+  --fill: rgb(255 255 255 / 0.055);
+  --primary: #2dd4bf;
+  --primary-soft: #7ff0df;
+  --primary-fill: rgb(45 212 191 / 0.13);
+  --on-primary: #03201c;
+  --glow: rgb(45 212 191 / 0.8);
+  /* Direction of the light on the glass rims, follows the pointer (AppComponent). */
+  --rim-angle: 135deg;
 }
 
 @theme inline {
+  --font-sans: "Mona Sans Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --color-background: var(--background);
-  --color-surface-container-lowest: var(--surface-container-lowest);
-  --color-surface-container-low: var(--surface-container-low);
-  --color-surface-container: var(--surface-container);
-  --color-surface-container-high: var(--surface-container-high);
-  --color-card: var(--card);
-  --color-card-quiet: var(--card-quiet);
-  --color-surface-container-highest: var(--surface-container-highest);
   --color-on-surface: var(--on-surface);
+  --color-on-surface-soft: var(--on-surface-soft);
   --color-on-surface-variant: var(--on-surface-variant);
-  --color-outline: var(--outline);
+  --color-on-surface-quiet: var(--on-surface-quiet);
   --color-outline-variant: var(--outline-variant);
+  --color-fill: var(--fill);
   --color-primary: var(--primary);
+  --color-primary-soft: var(--primary-soft);
   --color-on-primary: var(--on-primary);
-  --color-primary-container: var(--primary-container);
-  --color-on-primary-container: var(--on-primary-container);
-  --color-secondary: var(--secondary);
-  --color-tertiary: var(--tertiary);
-  --color-tertiary-container: var(--tertiary-container);
-  --color-on-tertiary-container: var(--on-tertiary-container);
-  --color-error: var(--error);
-  --color-on-error-container: var(--on-error-container);
-  --color-error-container: var(--error-container);
 }
 
 /* HTML */
 html {
   scroll-behavior: smooth;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--background);
 }
 
 /* Scale the whole rem-based UI up on very large / 4K viewports so content
@@ -116,106 +60,173 @@ html {
 body {
   background-color: var(--background);
   color: var(--on-surface);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
 }
 
-.font-cons {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+@media (min-width: 40rem) {
+  body {
+    font-size: 1.0625rem;
+  }
 }
 
-/* LINE BREAKS */
-.line-breaks {
-  white-space: pre-line;
+:focus-visible {
+  outline: 2px solid var(--on-surface);
+  outline-offset: 3px;
+}
+
+@layer components {
+  /* Centered page column. */
+  .page-column {
+    position: relative;
+    max-width: 84rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 5vw, 4.5rem);
+  }
+
+  /* Page section: the top padding separates sections, the scroll margin keeps
+     the title clear of the fixed toolbar after a jump. */
+  .page-section {
+    display: block;
+    position: relative;
+    padding-top: clamp(5.5rem, 10vw, 9.25rem);
+    scroll-margin-top: 1rem;
+  }
+
+  @media (min-width: 64rem) {
+    .page-section {
+      scroll-margin-top: -1.25rem;
+    }
+  }
+
+  /* GLASS: sharp rim and faint fill in CSS. The refraction of the light is
+     drawn by the light stage behind it, for elements marked `data-glass`. */
+  .glass {
+    position: relative;
+    background: linear-gradient(160deg, rgb(255 255 255 / 0.07), rgb(255 255 255 / 0.018) 55%, rgb(255 255 255 / 0.045));
+    box-shadow:
+      inset 0 1px 1px rgb(255 255 255 / 0.12),
+      inset 0 -14px 28px -18px rgb(255 255 255 / 0.16),
+      0 24px 60px -24px rgb(0 0 0 / 0.8);
+  }
+
+  .glass::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(var(--rim-angle), rgb(255 255 255 / 0.62), rgb(255 255 255 / 0.08) 28%, rgb(255 255 255 / 0.05) 68%, rgb(255 255 255 / 0.4));
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+  }
+
+  /* Glass above scrolling content or dialogs: blurs what is behind it. */
+  .glass-frosted {
+    background: rgb(18 18 21 / 0.5);
+    -webkit-backdrop-filter: blur(18px) saturate(1.7);
+    backdrop-filter: blur(18px) saturate(1.7);
+  }
+
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    height: 3.125rem;
+    padding-inline: 1.375rem;
+    border-radius: 999px;
+    font-size: 1rem;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: transform 0.25s cubic-bezier(0.3, 1.5, 0.5, 1), background-color 0.2s;
+  }
+
+  .button:active {
+    transform: scale(0.97);
+  }
+
+  .button-solid {
+    background-color: var(--primary);
+    color: var(--on-primary);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.45),
+      0 10px 40px -10px rgb(45 212 191 / 0.45);
+  }
+
+  .button-solid:hover {
+    background-color: var(--primary-soft);
+  }
+
+  .button-glass:hover {
+    background-color: rgb(255 255 255 / 0.08);
+  }
+
+  .tag {
+    padding: 0.25rem 0.6875rem;
+    border-radius: 999px;
+    background-color: var(--primary-fill);
+    color: var(--primary-soft);
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+
+  .text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4375rem;
+    padding-block: 0.375rem;
+    font-size: 1rem;
+    font-style: italic;
+    font-weight: 600;
+    color: var(--primary);
+    text-decoration: underline 1px rgb(45 212 191 / 0.45);
+    text-underline-offset: 5px;
+  }
+
+  .text-link:hover {
+    color: var(--primary-soft);
+    text-decoration-color: currentColor;
+  }
+
+  .text-link svg {
+    width: 0.8125rem;
+    height: 0.8125rem;
+    transition: transform 0.25s;
+  }
+
+  .text-link:hover svg {
+    transform: translate(2px, -2px);
+  }
 }
 
 /* SCROLLBAR */
 ::-webkit-scrollbar {
-  width: .5em;
+  width: 0.5em;
 }
 
 ::-webkit-scrollbar-track {
-  background: rgba(0, 0, 0, 0);
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(117, 117, 117, 0.5);
+  background: rgb(117 117 117 / 0.5);
   border-radius: 1em;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(68, 68, 68, 0.575);
-}
-
-
-/* ANIMATION */
-.welcome-animation {
-  animation: 0.6s ease-out 0s 1 slideInFromLeft;
-}
-
-.app-project-animation {
-  animation: 0.8s ease-out 0s 1 slideInFromBottom;
-}
-
-
-@keyframes slideInFromLeft {
-  0% {
-    transform: translateX(-8%);
-    opacity: 0.4;
-  }
-  100% {
-    transform: translateX(0);
-    opacity: 1;
-  }
-}
-
-
-@keyframes slideInFromBottom {
-  0% {
-    transform: translateY(2%);
-    opacity: 0.4;
-  }
-  100% {
-    transform: translateX(0);
-    opacity: 1;
-  }
-}
-
-/* DECO — page backdrop: faint dot-grid + soft primary aura top-left */
-.page-backdrop {
-  background-image:
-    radial-gradient(circle at 18% 8%, var(--primary-glow), transparent 42%),
-    radial-gradient(color-mix(in srgb, var(--on-surface) 4%, transparent) 1px, transparent 1px);
-  background-size: auto, 22px 22px;
-  background-position: 0 0, 0 0;
-}
-
-/* DECO — section title: blinking cursor keyframe (referenced via Tailwind's
-   arbitrary animate-[blink_...] utility in section-title.component.html) */
-@keyframes blink {
-  50% {
-    opacity: 0;
-  }
-}
-
-/* Glow accent on interactive/hover/active elements */
-.glow-hover {
-  transition: box-shadow 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-}
-
-.glow-hover:hover,
-.glow-hover:focus-visible,
-.glow-hover.active {
-  box-shadow: 0 0 0 1px var(--primary-glow), 0 0 16px var(--primary-glow);
-  border-color: var(--primary) !important;
-  color: var(--primary) !important;
-}
-
-.glow-hover:focus-visible {
-  outline: none;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .welcome-animation,
-  .app-project-animation {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
     animation: none !important;
+    transition: none !important;
   }
 }

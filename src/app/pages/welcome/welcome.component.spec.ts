@@ -8,6 +8,10 @@ describe('WelcomeComponent', () => {
   let fixture: ComponentFixture<WelcomeComponent>;
   let store: InstanceType<typeof SettingsStore>;
 
+  function text(): string {
+    return (fixture.nativeElement.textContent as string).replace(/\s+/g, ' ').trim();
+  }
+
   beforeEach(async () => {
     localStorage.clear();
     await TestBed.configureTestingModule({
@@ -25,57 +29,62 @@ describe('WelcomeComponent', () => {
     expect(component).toBeTruthy();
   });
 
-  it('renders the localized greeting and switches with the language', () => {
+  it('renders the localized greeting and headline and switches with the language', () => {
     store.setLanguage('EN');
     fixture.detectChanges();
-    expect(fixture.nativeElement.textContent).toContain("Hi, I'm Oualid");
+    expect(fixture.nativeElement.querySelector('p')?.textContent?.trim()).toBe("Hi, I'm Oualid");
+    expect(fixture.nativeElement.querySelector('h1')?.textContent?.replace(/\s+/g, ' ').trim()).toBe('Senior software developer');
 
     store.setLanguage('DE');
     fixture.detectChanges();
-    expect(fixture.nativeElement.textContent).toContain('Hi, ich bin Oualid');
+    expect(fixture.nativeElement.querySelector('p')?.textContent?.trim()).toBe('Hi, ich bin Oualid');
+    expect(fixture.nativeElement.querySelector('h1')?.textContent?.replace(/\s+/g, ' ').trim()).toBe('Senior Softwareentwickler');
   });
 
-  it('renders the facts line directly under the H1 in both languages', () => {
+  it('keeps a single h1 with a line break between the two job lines', () => {
+    const headings = fixture.nativeElement.querySelectorAll('h1');
+    expect(headings.length).toBe(1);
+    expect(headings[0].querySelector('br')).toBeTruthy();
+  });
+
+  it('renders the four facts per language', () => {
     store.setLanguage('EN');
     fixture.detectChanges();
-    let facts: HTMLElement | null = fixture.nativeElement.querySelector('h1 + p');
-    expect(facts?.textContent?.trim()).toBe('Java · Angular · AWS · AI — 8+ years experience');
+    let terms: HTMLElement[] = Array.from(fixture.nativeElement.querySelectorAll('dt'));
+    expect(terms.map((term) => term.textContent?.trim())).toEqual(['Backend', 'Frontend', 'Cloud and operations', 'AI agents']);
+    expect(fixture.nativeElement.querySelectorAll('dd').length).toBe(4);
+    expect(fixture.nativeElement.querySelector('dd')?.textContent?.trim()).toBe('Java, Spring Boot');
 
     store.setLanguage('DE');
     fixture.detectChanges();
-    facts = fixture.nativeElement.querySelector('h1 + p');
-    expect(facts?.textContent?.trim()).toBe('Java · Angular · AWS · AI — 8+ Jahre Erfahrung');
+    terms = Array.from(fixture.nativeElement.querySelectorAll('dt'));
+    expect(terms.map((term) => term.textContent?.trim())).toEqual(['Backend', 'Frontend', 'Cloud und Betrieb', 'KI-Agenten']);
+    expect(fixture.nativeElement.querySelectorAll('dd').length).toBe(4);
   });
 
-  it('hides the contact CTA', () => {
+  it('shows the description in the current language', () => {
+    store.setLanguage('DE');
+    fixture.detectChanges();
+    expect(text()).toContain('Full Stack mit Java, Spring Boot und Angular.');
     store.setLanguage('EN');
     fixture.detectChanges();
-    expect(component.showContact).toBeFalse();
+    expect(text()).toContain('Full stack with Java, Spring Boot and Angular.');
+  });
+
+  it('has no mailto link: the email stays in the imprint', () => {
     expect(fixture.nativeElement.querySelector('a[href^="mailto:"]')).toBeNull();
-    expect(fixture.nativeElement.textContent).not.toContain('Get in touch');
+    expect(text()).not.toContain('Get in touch');
   });
 
-  it('shows the LinkedIn and GitHub links with safe rel attributes', () => {
-    const linkedIn: HTMLAnchorElement | null =
-      fixture.nativeElement.querySelector('a[href*="linkedin.com"]');
-    expect(linkedIn).toBeTruthy();
-    expect(linkedIn!.getAttribute('rel')).toBe('noopener noreferrer');
-    expect(linkedIn!.getAttribute('aria-label')).toBe('LinkedIn');
+  it('shows the LinkedIn and GitHub links with target and safe rel', () => {
+    const linkedIn: HTMLAnchorElement | null = fixture.nativeElement.querySelector('a[href*="linkedin.com"]');
+    expect(linkedIn?.getAttribute('href')).toBe('https://www.linkedin.com/in/oualid-o-43386b1a3/');
+    expect(linkedIn?.getAttribute('target')).toBe('_blank');
+    expect(linkedIn?.getAttribute('rel')).toBe('noopener noreferrer');
 
-    const github: HTMLAnchorElement | null =
-      fixture.nativeElement.querySelector('a[href*="github.com"]');
-    expect(github).toBeTruthy();
-    expect(github!.getAttribute('rel')).toBe('noopener noreferrer');
-  });
-
-  it('renders the social icons as inline SVGs instead of Font Awesome', () => {
-    expect(fixture.nativeElement.querySelector('i')).toBeNull();
-
-    const icons = fixture.nativeElement.querySelectorAll('a[href*="github.com"] svg, a[href*="linkedin.com"] svg');
-    expect(icons.length).toBe(2);
-    icons.forEach((icon: SVGElement) => {
-      expect(icon.getAttribute('fill')).toBe('currentColor');
-      expect(icon.getAttribute('aria-hidden')).toBe('true');
-    });
+    const github: HTMLAnchorElement | null = fixture.nativeElement.querySelector('a[href*="github.com"]');
+    expect(github?.getAttribute('href')).toBe('https://github.com/Oualid0');
+    expect(github?.getAttribute('target')).toBe('_blank');
+    expect(github?.getAttribute('rel')).toBe('noopener noreferrer');
   });
 });

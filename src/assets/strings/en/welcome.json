@@ -1,7 +1,6 @@
 {
-    "job": "Senior software developer",
     "hiMsg": "Hi, I'm Oualid",
-    "facts": "Java · Angular · AWS · AI — 8+ years experience",
-    "contactCta": "Get in touch",
-    "description": "Senior software developer with experience in the automotive and finance industries, open to new ones. On the backend I work with Java and Spring Boot, on the frontend with Angular, backed by a working knowledge of AWS. In my day-to-day development I also rely on AI agents such as Claude Code and GitHub Copilot."
+    "jobLine1": "Senior software",
+    "jobLine2": "developer",
+    "description": "Full stack with **Java, Spring Boot** and **Angular**. **8+ years of experience**, including the automotive and finance industries."
 }

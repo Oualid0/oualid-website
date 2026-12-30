@@ -1,61 +1,42 @@
-<li class="ms-4 relative">
-    <div *ngIf="data">
+@let item = data();
+<div class="grid gap-y-3 border-t border-outline-variant py-7 sm:grid-cols-[150px_minmax(0,1fr)] sm:gap-x-7 sm:py-[2.125rem] lg:grid-cols-[200px_minmax(0,1fr)_300px] lg:gap-x-12">
 
-        <!-- POINT -->
-        <div class="absolute w-2.5 h-2.5 rounded-full mt-2 -start-[1.35rem] border-2 border-background"
-            [ngClass]="data.ongoing ? 'bg-primary' : 'bg-outline'"
-            [ngStyle]="data.ongoing ? {'box-shadow': '0 0 8px var(--primary-glow)'} : {}"></div>
-
-        <!-- CARD -->
-        <div [class]="cardClasses()">
-
-            <!-- TITLE -->
-            <h3 [class]="titleClasses()">{{data.name}}</h3>
-
-            <!-- META: TAG + DATE -->
-            <div class="flex flex-wrap items-center gap-x-3 gap-y-2 mt-3">
-                <!-- Letter-spacing also trails the last glyph, so the right padding is reduced by the same amount to keep the label centered. -->
-                <span class="inline-flex items-center gap-1.5 h-5 rounded-full border pl-2 pr-[calc(0.5rem-0.05em)] font-cons text-xs leading-none uppercase tracking-wider"
-                    [ngClass]="isCustomerProject() ? 'border-primary/50 bg-background dark:bg-primary/10 text-primary font-semibold' : 'border-outline-variant text-on-surface-variant'">
-                    <span *ngIf="isCustomerProject()" class="w-1.5 h-1.5 rounded-full bg-primary" aria-hidden="true"></span>
-                    {{tagLabel()}}
-                </span>
-
-                <span class="font-cons text-xs leading-none text-on-surface-variant">
-                    <ng-container *ngIf="data.ongoing; else notOngoing">{{formatDate(data.dateStart)}} — {{text()['ongoingLabel']}}</ng-container>
-                    <ng-template #notOngoing>
-                        <ng-container *ngIf="data.dateEnd; else singleDate">{{formatDate(data.dateStart)}} — {{formatDate(data.dateEnd)}}</ng-container>
-                        <ng-template #singleDate>{{formatDate(data.dateStart)}}</ng-template>
-                    </ng-template>
-                    <ng-container *ngIf="duration()"> · {{duration()}}</ng-container>
-                </span>
-            </div>
-
-            <!-- DESCRIPTION -->
-            <p *ngIf="data.description" class="text-sm text-on-surface leading-relaxed mt-4 line-breaks">
-                {{data.description}}
-            </p>
-
-            <!-- TECH -->
-            <div *ngIf="data.tech?.length" class="mt-4">
-                <span class="block font-cons text-xs tracking-wide text-on-surface-variant">{{text()['tech']}}</span>
-                <ul class="flex flex-wrap gap-1.5 mt-2">
-                    <li *ngFor="let t of data.tech"
-                        class="font-cons text-xs text-on-surface-variant border border-outline-variant rounded px-2 py-0.5">
-                        {{t}}
-                    </li>
-                </ul>
-            </div>
-
-            <!-- LINK -->
-            <p *ngIf="data.link" class="mt-4">
-                <a class="text-primary text-sm hover:underline rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" target="_blank" rel="noopener noreferrer" [href]="data.link">↗ {{data.linkName}}</a>
-            </p>
-        </div>
+    <!-- DATE -->
+    <div class="text-base leading-7" [class.text-on-surface]="item.ongoing" [class.text-on-surface-variant]="!item.ongoing">
+        @if (item.ongoing) {
+            <span class="mr-2.5 inline-block size-2 rounded-full bg-primary align-[2px] [box-shadow:0_0_12px_2px_var(--glow)]" aria-hidden="true"></span>
+        }
+        {{dateRange()}}
+        @if (duration()) {
+            <span class="ml-2.5 inline text-[0.9375rem] leading-[1.5] text-on-surface-quiet sm:ml-0 sm:block">{{duration()}}</span>
+        }
     </div>
 
-    <!--IF DATA DOES NOT EXITS-->
-    <div *ngIf="!data">
-        <h1 class="text-error">PROJECT DATA IS MISSING!</h1>
+    <!-- TEXT -->
+    <div>
+        <h3 class="text-[1.375rem] font-semibold leading-[1.25] tracking-[-0.012em]">{{item.name}}</h3>
+        @if (item.type === 'CustomerProject' && item.company) {
+            <div class="mt-0.5 text-base text-on-surface-variant">{{item.company}}</div>
+        }
+        @if (item.description) {
+            <p class="mt-2.5 max-w-[62ch] text-on-surface-variant"><app-rich-text [text]="item.description"></app-rich-text></p>
+        }
+        @if (item.link) {
+            <a class="text-link mt-3.5" target="_blank" rel="noopener noreferrer" [href]="item.link">{{item.linkName}}<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a>
+        }
     </div>
-</li>
+
+    <!-- TAGS OR CONFIDENTIAL NOTE -->
+    @if (item.confidential) {
+        <p class="flex items-center gap-[9px] self-start text-[0.9375rem] leading-7 text-on-surface sm:col-start-2 lg:col-start-3">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" class="size-[0.9375rem] shrink-0 text-primary" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="2"/><path d="M5.2 7V5a2.8 2.8 0 0 1 5.6 0v2"/></svg>
+            {{text()['confidential']}}
+        </p>
+    } @else if (item.tech?.length) {
+        <ul class="flex flex-wrap content-start gap-[7px] sm:col-start-2 lg:col-start-3">
+            @for (tech of item.tech; track $index) {
+                <li class="tag">{{tech}}</li>
+            }
+        </ul>
+    }
+</div>

@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 
+/** The imprint text; shown inside the imprint dialog of the footer. */
 @Component({
     selector: 'app-imprint',
     imports: [],

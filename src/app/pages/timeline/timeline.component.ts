@@ -1,29 +1,30 @@
-import { Component, computed, inject } from '@angular/core';
-
-import timelineItemsEn from '../../../assets/strings/en/timeline-items.json';
-import timelineItemsDe from '../../../assets/strings/de/timeline-items.json';
+import { Component, computed, inject, input } from '@angular/core';
 
 import textEn from '../../../assets/strings/en/timeline.json';
 import textDe from '../../../assets/strings/de/timeline.json';
 import { SettingsStore } from '../../service/settings.store';
 import { localizedText } from '../../service/localized-text';
+import { timelineItems } from '../../service/timeline-items';
+import { TimelineItemType } from '../../models/object/timeline-object';
 import { TimelineItemComponent } from '../../components/timeline-item/timeline-item.component';
 import { SectionTitleComponent } from '../../components/section-title/section-title.component';
-import { CommonModule } from '@angular/common';
+
+const TYPES_BY_SECTION: Record<'experience' | 'education', readonly TimelineItemType[]> = {
+  experience: ['CustomerProject'],
+  education: ['Certificate', 'Apprenticeship'],
+};
 
 @Component({
     selector: 'app-timeline',
-    imports: [CommonModule, TimelineItemComponent, SectionTitleComponent],
+    imports: [TimelineItemComponent, SectionTitleComponent],
     templateUrl: './timeline.component.html',
 })
 export class TimelineComponent {
   private settingsStore = inject(SettingsStore);
 
+  readonly section = input.required<'experience' | 'education'>();
+
   text = localizedText(this.settingsStore.language, textEn, textDe);
-  title = computed(() => this.text()['title'] as string);
-  timelineItems = computed(() => {
-    const items = this.settingsStore.language() === 'EN' ? [...timelineItemsEn] : [...timelineItemsDe];
-    // Newest first; ongoing entries (the current project) always lead.
-    return items.reverse().sort((a, b) => Number(b.ongoing) - Number(a.ongoing));
-  });
+  title = computed(() => this.text()[this.section() === 'experience' ? 'experienceTitle' : 'educationTitle'] as string);
+  items = timelineItems(this.settingsStore.language, computed(() => TYPES_BY_SECTION[this.section()]));
 }

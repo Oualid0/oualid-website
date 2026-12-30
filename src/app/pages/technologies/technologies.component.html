@@ -1,15 +1,20 @@
-<app-section-title [label]="title()"></app-section-title>
+<div class="page-column">
+    <app-section-title [label]="title()"></app-section-title>
 
-<div class="flex flex-col gap-4">
-    <div *ngFor="let category of categories()" class="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
-        <span class="font-cons text-xs uppercase tracking-widest text-on-surface-variant sm:w-28 sm:shrink-0">{{category.name}}</span>
-        <div class="flex flex-wrap gap-2.5">
-            <div *ngFor="let item of category.tech"
-                class="flex items-center gap-2 rounded-md border border-outline-variant bg-surface-container-high px-3 py-2">
-                <span class="w-1.5 h-1.5 rounded-full bg-primary" style="box-shadow: 0 0 8px var(--primary-glow);" aria-hidden="true"></span>
-                <span class="font-cons text-xs text-on-surface">{{item.name}}</span>
-                <span class="font-cons text-xs text-on-surface-variant">{{item.level}}</span>
+    <div class="mt-[clamp(1.75rem,3vw,2.75rem)] grid grid-cols-2 gap-x-6 gap-y-8 sm:gap-x-12 sm:gap-y-10 lg:grid-cols-3">
+        @for (category of categories(); track $index) {
+            <div>
+                <h3 class="pb-3 mb-3.5 border-b border-outline-variant text-base font-normal leading-[1.25] tracking-normal text-on-surface-variant text-balance">{{category.name}}</h3>
+                <ul>
+                    @for (item of category.tech; track $index) {
+                        @if (item.highlighted) {
+                            <li class="text-[1.125rem] sm:text-[1.3125rem] leading-[1.6] font-semibold tracking-[-0.01em] text-on-surface">{{item.name}}</li>
+                        } @else {
+                            <li class="text-[1.0625rem] leading-[1.75] text-on-surface-variant">{{item.name}}</li>
+                        }
+                    }
+                </ul>
             </div>
-        </div>
+        }
     </div>
 </div>

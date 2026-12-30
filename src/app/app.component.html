@@ -1,15 +1,16 @@
-<div class="page-backdrop bg-background min-h-screen flex flex-col">
+<!-- isolate: the light stages sit behind the content of this box (negative z-index). -->
+<div class="relative isolate overflow-clip">
   <header>
     <app-toolbar></app-toolbar>
   </header>
-  <!-- pt-24 keeps the content clear of the fixed toolbar. -->
-  <div class="w-[clamp(20rem,84vw,70rem)] mx-auto pt-24 pb-12 flex-1">
-    <main class="flex flex-col gap-12">
-      <app-welcome></app-welcome>
-      <app-timeline></app-timeline>
-      <app-technologies></app-technologies>
-    </main>
-  </div>
+  <main>
+    <app-welcome></app-welcome>
+    <app-timeline id="experience" class="page-section" section="experience"></app-timeline>
+    <app-projects id="projects" class="page-section"></app-projects>
+    <app-technologies id="technologies" class="page-section"></app-technologies>
+    <app-timeline id="education" class="page-section" section="education"></app-timeline>
+    <app-contact id="contact" class="page-section"></app-contact>
+  </main>
   <footer>
     <app-bottom></app-bottom>
   </footer>

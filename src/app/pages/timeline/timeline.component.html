@@ -1,8 +1,8 @@
-<div class="app-project-animation" id="project">
+<div class="page-column">
     <app-section-title [label]="title()"></app-section-title>
-    <ol class="relative border-s border-outline-variant flex flex-col gap-10">
-        <div *ngFor="let data of timelineItems()">
-            <app-timeline-item [data]="data"></app-timeline-item>
-        </div>
+    <ol class="mt-6 md:mt-8 xl:mt-10">
+        @for (item of items(); track $index) {
+            <li><app-timeline-item [data]="item"></app-timeline-item></li>
+        }
     </ol>
 </div>

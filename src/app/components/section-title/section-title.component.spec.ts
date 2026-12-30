@@ -21,9 +21,11 @@ describe('SectionTitleComponent', () => {
     expect(component).toBeTruthy();
   });
 
-  it('renders the label input into the DOM', () => {
+  it('renders the label input as the only text of the h2', () => {
     fixture.componentRef.setInput('label', 'Projects');
     fixture.detectChanges();
-    expect(fixture.nativeElement.textContent).toContain('Projects');
+    const heading: HTMLElement = fixture.nativeElement.querySelector('h2');
+    expect(heading.textContent?.trim()).toBe('Projects');
+    expect(fixture.nativeElement.querySelectorAll('span').length).toBe(0);
   });
 });

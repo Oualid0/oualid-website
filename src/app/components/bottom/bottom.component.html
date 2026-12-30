@@ -1,25 +1,12 @@
-<div class="w-full bg-surface-container-lowest border-t border-outline-variant text-on-surface-variant font-cons text-xs">
-    <div class="w-[clamp(20rem,84vw,70rem)] mx-auto flex py-3">
-        <p>v{{appVersion}} · {{appYear}} · {{appAuthor}} ·</p>
-
-        <button type="button" class="ml-1 cursor-pointer text-primary hover:underline font-medium font-cons text-xs tracking-wide focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded" (click)="toggleImprint()">
-            {{text()['imprint']}}
-        </button>
-    </div>
+<div class="page-column">
+  <div class="flex items-center justify-between gap-4 border-t border-outline-variant py-[1.625rem] text-[0.9375rem] text-on-surface-quiet">
+    <p>&copy; {{appYear}} {{appAuthor}} <span>· v{{appVersion}}</span></p>
+    <button type="button" class="cursor-pointer py-1 underline underline-offset-4 hover:text-on-surface" (click)="openImprint()">{{text()['imprint']}}</button>
+  </div>
 </div>
 
-<!-- Popup for imprint -->
-<div class="fixed inset-0 flex justify-center items-center p-6 z-50 bg-black/40 backdrop-blur-sm"
-    *ngIf="isImprintVisible()">
-    <div class="relative bg-surface-container-high border border-outline-variant rounded-lg shadow-lg max-w-lg w-full p-6">
-        <button class="glow-hover absolute top-3 right-3 flex items-center justify-center w-8 h-8 rounded-full border border-outline-variant text-on-surface-variant active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" type="button"
-            (click)="toggleImprint()" [attr.aria-label]="text()['close']">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" class="w-4 h-4">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
-            </svg>
-        </button>
-        <div class="overflow-y-auto max-h-96 pr-2">
-            <app-imprint></app-imprint>
-        </div>
-    </div>
-</div>
+<dialog #imprint aria-labelledby="imprint-title"
+    class="glass glass-frosted fixed m-auto w-[calc(100%_-_2.5rem)] max-w-[440px] rounded-[2rem] p-8 text-on-surface backdrop:bg-black/55">
+    <app-imprint></app-imprint>
+    <button type="button" class="button button-solid mt-6 h-11" (click)="closeImprint()">{{text()['close']}}</button>
+</dialog>

@@ -1,7 +1,7 @@
-import { TimelineItemTypeEnum } from "../enum/timeline-item-type-enum";
+export type TimelineItemType = 'SideProject' | 'CustomerProject' | 'Certificate' | 'Apprenticeship';
 
 export interface TimelineObject {
-    type: TimelineItemTypeEnum | string;
+    type: TimelineItemType;
     dateStart: string;
     dateEnd: string | null;
     ongoing: boolean;
@@ -12,4 +12,6 @@ export interface TimelineObject {
     company: string | null;
     customer: string | null;
     tech: string[] | null;
+    /** Client and details may not be named; shown instead of the technologies. */
+    confidential?: boolean;
 }

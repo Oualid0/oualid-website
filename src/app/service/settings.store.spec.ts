@@ -15,12 +15,6 @@ describe('SettingsStore', () => {
     expect(store).toBeTruthy();
   });
 
-  it('should toggle dark mode', () => {
-    const initial = store.darkMode();
-    store.toggleDarkMode();
-    expect(store.darkMode()).toBe(!initial);
-  });
-
   it('should toggle language between EN and DE', () => {
     store.setLanguage('EN');
     store.toggleLanguage();
@@ -29,22 +23,18 @@ describe('SettingsStore', () => {
     expect(store.language()).toBe('EN');
   });
 
-  it('persists dark mode and reflects it on the body class', () => {
-    store.setDarkMode(true);
-    TestBed.tick();
-    expect(localStorage.getItem('darkMode')).toBe('true');
-    expect(document.body.classList.contains('dark')).toBeTrue();
-
-    store.setDarkMode(false);
-    TestBed.tick();
-    expect(localStorage.getItem('darkMode')).toBe('false');
-    expect(document.body.classList.contains('dark')).toBeFalse();
-  });
-
   it('persists the selected language', () => {
     store.setLanguage('EN');
     TestBed.tick();
     expect(localStorage.getItem('language')).toBe('EN');
+  });
+
+  it('removes the dark mode value left over from the former toggle', () => {
+    localStorage.setItem('darkMode', 'false');
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({});
+    TestBed.inject(SettingsStore);
+    expect(localStorage.getItem('darkMode')).toBeNull();
   });
 
   it('sets the html lang attribute to the initial language', () => {

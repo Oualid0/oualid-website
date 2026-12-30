@@ -1,8 +1,8 @@
 {
-    "wButton": "Willkommen",
-    "pButton": "Projekte",
-    "cButton": "Kontakt",
-    "languageLabel": "Sprache wechseln, aktuell: ",
-    "lightModeLabel": "Zu hellem Modus wechseln",
-    "darkModeLabel": "Zu dunklem Modus wechseln"
+    "navLabel": "Seitenbereiche",
+    "experience": "Erfahrung",
+    "projects": "Projekte",
+    "technologies": "Tech-Stack",
+    "contact": "Kontakt",
+    "languageLabel": "Sprache wechseln, aktuell: "
 }

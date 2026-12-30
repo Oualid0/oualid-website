@@ -6,10 +6,10 @@ Personal portfolio website that showcases my projects, career timeline and backg
 
 ## Features
 
-- **Single-page layout**: welcome intro, a career/project timeline, and a technologies overview, composed directly in `AppComponent`.
+- **Single-page layout**: welcome intro, experience and education timelines, projects, tech stack and contact, composed directly in `AppComponent`.
 - **Bilingual (EN/DE)**: every text lives in per-language JSON files and swaps live via a reactive signal, no page reload.
-- **Light & dark mode**: toggled in the toolbar and persisted to `localStorage`; applied through a `dark` class on `<body>`.
-- **Signal-based state**: dark mode and language are held in an `@ngrx/signals` store, the single source of truth for the whole app.
+- **Dark only**: near-black page with glass surfaces. There is no light mode.
+- **Signal-based state**: the language is held in an `@ngrx/signals` store, the single source of truth for the whole app.
 - **Fully responsive**: built with Tailwind CSS utility classes and design tokens.
 
 ## Tech stack
@@ -19,6 +19,7 @@ Personal portfolio website that showcases my projects, career timeline and backg
 | Framework  | [Angular](https://angular.dev/) 22 (standalone components, signals) |
 | State      | [@ngrx/signals](https://ngrx.io/guide/signals) `signalStore` |
 | Styling    | [Tailwind CSS](https://tailwindcss.com/) v4 (CSS-first config) |
+| Font       | Mona Sans, self-hosted via `@fontsource-variable/mona-sans` (OFL) |
 | Language   | TypeScript                                                   |
 | Tests      | Karma + Jasmine (unit)                                       |
 | Lint       | ESLint (angular-eslint)                                      |
@@ -67,10 +68,10 @@ There is no end-to-end test setup.
 
 ```
 src/app/
-  components/   reusable UI (toolbar, bottom/footer, timeline-item, section-title, imprint)
-  pages/        page-level views (welcome, timeline, technologies)
-  service/      SettingsStore (dark mode + language), localizedText() helper
-  models/       typed data: enum/, interface/, object/
+  components/   reusable UI (toolbar, bottom/footer, imprint, section-title, timeline-item, light-stage, rich-text, social-links)
+  pages/        page-level views (welcome, timeline, projects, technologies, contact)
+  service/      SettingsStore (language), localizedText() and timelineItems() helpers
+  models/       typed data: interface/, object/
 src/assets/
   strings/{en,de}/   per-language text JSON, mirrored filename per language
   strings/config/    app metadata (name, version, author, year)
@@ -79,9 +80,19 @@ src/styles.css   Tailwind v4 entry + design tokens
 hosting/deploy.sh  builds the site and puts it on the server
 ```
 
-Tailwind v4 uses the CSS-first config in `src/styles.css` (no `tailwind.config.js`). `dark:` is bound to the `dark` class on `<body>` via `@custom-variant dark`, not to `prefers-color-scheme`. Colors are CSS custom properties (light in `:root`, dark in `.dark`).
+Tailwind v4 uses the CSS-first config in `src/styles.css` (no `tailwind.config.js`). Colors are CSS custom properties in `:root` of `src/styles.css`.
 
 `app.routes.ts` defines no routes; `AppComponent` composes all sections as one page.
+
+### Glass and light
+
+`.glass` in `src/styles.css` draws the rim and the fill of a glass surface. `app-light-stage` draws the moving light in one WebGL canvas per section and refracts it at the edges of elements marked `data-glass` in the same section (max 4 per stage). The stage stops off screen, stands still with `prefers-reduced-motion` and falls back to a gradient without WebGL. The server's Content-Security-Policy forbids inline scripts and `data:` images, so use no `data:` URIs in CSS or templates.
+
+### Content data
+
+- `technology.json`: ratings such as `4/5` are not shown. Entries at `4/5` and higher are highlighted.
+- Descriptions: `**words**` are shown bold, through `app-rich-text`. Keep it to the few words that matter.
+- `timeline-items.json`: `confidential: true` shows a note instead of the technologies of that entry.
 
 ## Adding or editing text (i18n)
 

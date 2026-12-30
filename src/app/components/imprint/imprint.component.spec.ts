@@ -21,9 +21,10 @@ describe('ImprintComponent', () => {
     expect(component).toBeTruthy();
   });
 
-  it('renders the imprint heading and address', () => {
+  it('renders the imprint heading with the id used by the dialog, and the address', () => {
     const text = fixture.nativeElement.textContent;
-    expect(fixture.nativeElement.querySelector('h1')?.textContent).toContain('Impressum');
+    const heading: HTMLElement | null = fixture.nativeElement.querySelector('h2#imprint-title');
+    expect(heading?.textContent).toContain('Impressum');
     expect(text).toContain('Oualid O.');
     expect(text).toContain('Hamburg');
   });

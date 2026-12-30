@@ -1,8 +1,8 @@
 {
-    "wButton": "Welcome",
-    "pButton": "Projects",
-    "cButton": "Contact",
-    "languageLabel": "Switch language, current: ",
-    "lightModeLabel": "Switch to light mode",
-    "darkModeLabel": "Switch to dark mode"
+    "navLabel": "Page sections",
+    "experience": "Experience",
+    "projects": "Projects",
+    "technologies": "Tech stack",
+    "contact": "Contact",
+    "languageLabel": "Switch language, current: "
 }
